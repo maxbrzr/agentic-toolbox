@@ -115,7 +115,7 @@ def incident_agent(condition: str = "tools", images: bool = False, tool_budget: 
         server = mcp_server_stdio(
             name="mat",
             command=sys.executable,
-            args=["-m", "model_as_a_tool.mcp_server"],
+            args=["-m", "agentic_toolbox.mcp_server"],
             env={**os.environ, **(env_overrides or {}), "MAT_DATA_DIR": state.metadata["data_dir"],
                  "MAT_RESULTS_DIR": results},
         )

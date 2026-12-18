@@ -1,4 +1,4 @@
-# Plan: model-as-a-tool (euroFMX WP4, T4.2/T4.3)
+# Plan: agentic-toolbox (euroFMX WP4, T4.2/T4.3)
 
 What we have, what's missing for each goal in [TODOS.md](TODOS.md), and what to
 do next. The README has the overview and the latest benchmark results. The results

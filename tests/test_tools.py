@@ -28,8 +28,8 @@ def workspace(tmp_path_factory):
     mp.undo()
 
 
-from model_as_a_tool import core  # noqa: E402
-from model_as_a_tool.core.results import compact, load_result  # noqa: E402
+from agentic_toolbox import core  # noqa: E402
+from agentic_toolbox.core.results import compact, load_result  # noqa: E402
 
 
 def test_list_and_describe():
@@ -121,7 +121,7 @@ def test_mcp_server_lists_tools():
     import os
 
     async def run():
-        params = StdioServerParameters(command=sys.executable, args=["-m", "model_as_a_tool.mcp_server"],
+        params = StdioServerParameters(command=sys.executable, args=["-m", "agentic_toolbox.mcp_server"],
                                        env=dict(os.environ))
         async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
             await s.initialize()
@@ -228,7 +228,7 @@ def _mcp_call(tool, args):
     from mcp.client.stdio import stdio_client
 
     async def run():
-        params = StdioServerParameters(command=sys.executable, args=["-m", "model_as_a_tool.mcp_server"],
+        params = StdioServerParameters(command=sys.executable, args=["-m", "agentic_toolbox.mcp_server"],
                                        env=dict(os.environ))
         async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
             await s.initialize()
@@ -290,7 +290,7 @@ def test_zero_is_a_start_time():
 
 
 def test_find_similar_bounds_memory(tmp_path, monkeypatch):
-    from model_as_a_tool.core import similarity
+    from agentic_toolbox.core import similarity
 
     n = 57_000
     pd.DataFrame({"time": np.arange(n), "v": np.random.default_rng(0).normal(size=n)}).to_csv(tmp_path / "vib.csv", index=False)
@@ -321,7 +321,7 @@ def test_fill_gaps_kalman_and_regression(workspace):
 
     k = core.fill_gaps("gappy/temp")
     assert k["method"] == "kalman" and k["n_missing"] == 12 * 12 + 10
-    from model_as_a_tool.core.data import get_series
+    from agentic_toolbox.core.data import get_series
     filled = get_series(k["saved_as"])
     assert filled.notna().all() and len(filled) == 2000
     assert get_series("gappy_filled/temp_estimated").sum() == k["n_missing"]
@@ -353,7 +353,7 @@ def test_estimate_quality_beats_last_lab_value(workspace):
     assert q["n_lab_values"] == 60 and q["better_than_holding_last_value"]
     assert q["cv_mae"][q["method"]] < 0.3 * q["mae_hold_last_lab_value"]
     assert q["input_importance"][-1]["series"] == "plant/c"  # the unrelated input matters least
-    from model_as_a_tool.core.data import get_series
+    from agentic_toolbox.core.data import get_series
     est = get_series(q["saved_as"])
     assert len(est) == 3000 and np.mean(np.abs(est.values - true_q)) < 0.2
     assert any(p["type"] == "estimate_outside_limits" for p in q["limit_periods"])
@@ -496,7 +496,7 @@ def test_rul_extras(workspace):
 def _with_workers():
     import os
 
-    from model_as_a_tool.backends import RemoteBackend, register
+    from agentic_toolbox.backends import RemoteBackend, register
 
     spec = os.environ.get("MAT_TEST_WORKERS", "")
     if not spec:

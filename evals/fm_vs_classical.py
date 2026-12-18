@@ -33,9 +33,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tool_baseline import BUILD, cols, judge, use_case  # noqa: E402
 
-from model_as_a_tool.core import anomaly, compare_windows, similarity  # noqa: E402
-from model_as_a_tool.core.forecast import forecast as run_forecast  # noqa: E402
-from model_as_a_tool.core.results import load_result  # noqa: E402
+from agentic_toolbox.core import anomaly, compare_windows, similarity  # noqa: E402
+from agentic_toolbox.core.forecast import forecast as run_forecast  # noqa: E402
+from agentic_toolbox.core.results import load_result  # noqa: E402
 
 FOUNDATION = ["chronos2", "tirex2", "toto2", "timesfm25", "timestral"]
 WITH_COVARIATES = {"chronos2", "tirex2", "timestral"}

@@ -1,5 +1,5 @@
 [project]
-name = "model-as-a-tool"
+name = "agentic-toolbox"
 version = "0.1.0"
 description = "Agent-friendly time-series model tools for manufacturing data (euroFMX WP4, T4.2/T4.3), served over MCP and CLI"
 readme = "README.md"
@@ -34,8 +34,8 @@ eval = [
 ]
 
 [project.scripts]
-mat = "model_as_a_tool.cli:app"
-mat-mcp = "model_as_a_tool.mcp_server:main"
+mat = "agentic_toolbox.cli:app"
+mat-mcp = "agentic_toolbox.mcp_server:main"
 
 [dependency-groups]
 dev = [

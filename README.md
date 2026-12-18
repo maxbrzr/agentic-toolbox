@@ -1,4 +1,4 @@
-# model-as-a-tool
+# Agentic Toolbox
 
 A toolbox that lets an LLM agent analyse manufacturing sensor data, and an
 evaluation that tests whether the toolbox helps. Part of euroFMX WP4 (T4.2
@@ -29,7 +29,7 @@ then explains the result.
               │  tool calls that name data, e.g. "plant/XMV10", 8 h to 24 h
               │  pi: `mat call <tool> '<json>'` · others: MCP
               ▼
-       Tool server (src/model_as_a_tool)
+       Tool server (src/agentic_toolbox)
               ├── core/       the tools
               ├── backends/   ETS, naive, seasonal naive (in-process)
               └── workers     Chronos-2, TiRex-2, Toto 2, TimesFM 2.5, Timestral
@@ -43,7 +43,7 @@ then explains the result.
 
 | Folder | Contents |
 |---|---|
-| [src/model_as_a_tool/](src/model_as_a_tool) | tools, model backends, worker, MCP server and CLI |
+| [src/agentic_toolbox/](src/agentic_toolbox) | tools, model backends, worker, MCP server and CLI |
 | [skills/](skills/time-series-tools/SKILL.md), [harness/](harness) | what the agent is told about the tools, and the pi and opencode config |
 | [examples/](examples/make_examples.py) | simulators for the dosing line and the energy data |
 | [benchmarks/](benchmarks/build_benchmarks.py) | turns public datasets into blind cases |
@@ -507,7 +507,7 @@ The agent gets the same complaint for every incident. It must end with
 - **`pi`** (default): pi runs in Docker, one container per incident with only
   that incident's data. It loads the time-series skill and calls the tools with
   `mat call`, as in production. Build the image first with
-  `docker build -f docker/pi.Dockerfile -t model-as-a-tool/pi .`
+  `docker build -f docker/pi.Dockerfile -t agentic-toolbox/pi .`
 - **`inspect`**: Inspect's built-in agent with the MCP tools. It supports the
   ablation conditions below.
 
@@ -566,7 +566,7 @@ help the agent.
 ```bash
 docker network create mat-eval
 for m in chronos2 tirex2 toto2 timesfm25 timestral; do
-  docker run -d --name mat-$m --network mat-eval -v mat-hf-cache:/cache model-as-a-tool/worker-$m; done
+  docker run -d --name mat-$m --network mat-eval -v mat-hf-cache:/cache agentic-toolbox/worker-$m; done
 export MAT_EVAL_NETWORK=mat-eval
 export MAT_EVAL_WORKERS=chronos2=http://mat-chronos2:8100,tirex2=http://mat-tirex2:8100,toto2=http://mat-toto2:8100,timesfm25=http://mat-timesfm25:8100,timestral=http://mat-timestral:8100
 uv run python evals/make_forecast_cases.py
@@ -623,7 +623,7 @@ PARALLEL=1 INSPECT_OPTS="--max-samples 1" scripts/run_evals.sh v5 evals/benchmar
 ```
 
 To use the pi image with the new tools and the fixed interface, set
-`MAT_PI_IMAGE=model-as-a-tool/pi:v6` or rebuild `pi:latest`. (`v5` has the new
+`MAT_PI_IMAGE=agentic-toolbox/pi:v6` or rebuild `pi:latest`. (`v5` has the new
 tools but not the interface fixes.)
 
 **KIT quota.** It counts requests, not tokens ("Daily request quota exceeded:

@@ -1,5 +1,5 @@
 # Model worker: one time-series foundation model per image, CPU torch by default.
-#   docker build -f docker/worker.Dockerfile --build-arg WORKER_MODEL=tirex2 -t model-as-a-tool/worker-tirex2 .
+#   docker build -f docker/worker.Dockerfile --build-arg WORKER_MODEL=tirex2 -t agentic-toolbox/worker-tirex2 .
 # moment needs --build-arg PYTHON_VERSION=3.11 (momentfm pins numpy 1.25).
 # Each model library pins its own torch/numpy, so they never share an environment.
 ARG PYTHON_VERSION=3.12
@@ -32,12 +32,12 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Only the worker module of this project (no tool-server dependencies)
 WORKDIR /app
-COPY src/model_as_a_tool/__init__.py src/model_as_a_tool/
-COPY src/model_as_a_tool/worker src/model_as_a_tool/worker
+COPY src/agentic_toolbox/__init__.py src/agentic_toolbox/
+COPY src/agentic_toolbox/worker src/agentic_toolbox/worker
 ENV PYTHONPATH=/app/src
 
 RUN useradd -m -u 1000 worker && mkdir -p /cache && chown worker /cache
 USER worker
 EXPOSE 8100
 HEALTHCHECK --interval=15s --start-period=300s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/info', timeout=3)"
-CMD ["python", "-m", "model_as_a_tool.worker.server"]
+CMD ["python", "-m", "agentic_toolbox.worker.server"]

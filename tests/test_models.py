@@ -31,7 +31,7 @@ def env(data_dir, tmp_path, monkeypatch):
 
 
 def test_map_quantiles_interpolates_and_reports_clamping():
-    from model_as_a_tool.worker.adapters import map_quantiles
+    from agentic_toolbox.worker.adapters import map_quantiles
 
     levels = [0.1, 0.5, 0.9]
     native = np.array([[0.0, 0.0], [10.0, 20.0], [20.0, 40.0]])
@@ -66,7 +66,7 @@ class FakeAdapter:
 def worker_url():
     import uvicorn
 
-    from model_as_a_tool.worker import server
+    from agentic_toolbox.worker import server
 
     server._adapter = FakeAdapter()
     with socket.socket() as s:
@@ -85,8 +85,8 @@ def worker_url():
 
 
 def test_remote_backend_with_covariates(worker_url):
-    from model_as_a_tool.backends import RemoteBackend, list_backends, register
-    from model_as_a_tool.core import forecast
+    from agentic_toolbox.backends import RemoteBackend, list_backends, register
+    from agentic_toolbox.core import forecast
 
     register(RemoteBackend("fake", worker_url))
     row = next(r for r in list_backends() if r["model"] == "fake")
@@ -98,8 +98,8 @@ def test_remote_backend_with_covariates(worker_url):
     # which proves the plan's future values (not its past) reached the model, aligned to the horizon
     import pandas as pd
 
-    from model_as_a_tool.core.data import get_series
-    from model_as_a_tool.core.results import load_result
+    from agentic_toolbox.core.data import get_series
+    from agentic_toolbox.core.results import load_result
 
     p = load_result(out["result_id"])["payload"]
     median = np.asarray(p["values"])[p["quantiles"].index(0.5)]
@@ -108,28 +108,28 @@ def test_remote_backend_with_covariates(worker_url):
 
 
 def test_worker_rejects_bad_input(worker_url):
-    from model_as_a_tool.backends.remote import _http
+    from agentic_toolbox.backends.remote import _http
 
     with pytest.raises(RuntimeError, match="future covariate"):
         _http(f"{worker_url}/predict", {"context": [1, 2, 3], "horizon": 2, "future_covariates": {"x": [1, 2]}})
 
 
 def test_covariates_ignored_by_classical_model_are_flagged():
-    from model_as_a_tool.core import forecast
+    from agentic_toolbox.core import forecast
 
     out = forecast("energy/power_kw", 24, model="ets", season_length=24, future_covariates=["energy/planned_shift"])
     assert "ignores covariates" in out["warning"]
 
 
 def test_future_covariate_must_cover_horizon():
-    from model_as_a_tool.core import forecast
+    from agentic_toolbox.core import forecast
 
     with pytest.raises(ValueError, match="no values"):
         forecast("energy/power_kw", 96, model="ets", future_covariates=["energy/planned_shift"])  # plan: 48 h
 
 
 def test_license_filter(monkeypatch, worker_url):
-    from model_as_a_tool.backends import RemoteBackend, get_backend, register
+    from agentic_toolbox.backends import RemoteBackend, get_backend, register
 
     b = register(RemoteBackend("fake_restricted", worker_url))
     b.available()
@@ -141,7 +141,7 @@ def test_license_filter(monkeypatch, worker_url):
 
 
 def test_find_similar_finds_the_other_maintenance_day():
-    from model_as_a_tool.core import find_similar
+    from agentic_toolbox.core import find_similar
 
     out = find_similar(["energy/power_kw"], "2026-02-11T00:00", "2026-02-11T23:00")
     best = out["matches"][0]
@@ -149,7 +149,7 @@ def test_find_similar_finds_the_other_maintenance_day():
 
 
 def test_classify_window_scans_pump_wear():
-    from model_as_a_tool.core import classify_window
+    from agentic_toolbox.core import classify_window
 
     refs = [f"dosing_pump_wear/{c}" for c in ("SC_B", "FT_B", "AT_F2")]
     out = classify_window(refs, [{"label": "normal", "start": "0.1", "end": "0.6"},
@@ -162,7 +162,7 @@ def test_classify_window_scans_pump_wear():
 
 
 def test_classify_window_takes_examples_from_another_dataset():
-    from model_as_a_tool.core import classify_window
+    from agentic_toolbox.core import classify_window
 
     cols = ("SC_B", "FT_B", "AT_F2")
     # labelled log = the pump-wear run; classify the late part of the same run read as the target

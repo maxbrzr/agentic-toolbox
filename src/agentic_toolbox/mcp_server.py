@@ -78,7 +78,7 @@ class Server(MCPServer):
         raise ToolError(f"{name} was not run: {'; '.join(problems)}. Usage: {usage(name, tool.parameters)}")
 
 
-mcp = Server("model-as-a-tool", instructions=INSTRUCTIONS, version=__version__)
+mcp = Server("agentic-toolbox", instructions=INSTRUCTIONS, version=__version__)
 
 
 def _run(fn: Callable[..., Any], **kwargs) -> dict[str, Any]:

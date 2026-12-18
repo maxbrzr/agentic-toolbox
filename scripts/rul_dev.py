@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from model_as_a_tool.core import rul as rul_mod  # noqa: E402
+from agentic_toolbox.core import rul as rul_mod  # noqa: E402
 
 RAW = ROOT / "benchmarks" / "raw" / "cmapss" / "data"
 

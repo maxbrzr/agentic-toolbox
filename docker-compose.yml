@@ -14,7 +14,7 @@ services:
       dockerfile: docker/tools.Dockerfile
       args:
         EXTRAS: ${TOOLS_EXTRAS:-plot}
-    image: model-as-a-tool/tools:${TOOLS_EXTRAS:-plot}
+    image: agentic-toolbox/tools:${TOOLS_EXTRAS:-plot}
     ports: ["8000:8000"]
     volumes:
       - ${MAT_DATA:-./data}:/data:ro
@@ -36,7 +36,7 @@ services:
   chronos2:
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: chronos2 } }
-    image: model-as-a-tool/worker-chronos2
+    image: agentic-toolbox/worker-chronos2
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -44,7 +44,7 @@ services:
   tirex2:
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: tirex2 } }
-    image: model-as-a-tool/worker-tirex2
+    image: agentic-toolbox/worker-tirex2
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -52,7 +52,7 @@ services:
   toto2:
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: toto2 } }
-    image: model-as-a-tool/worker-toto2
+    image: agentic-toolbox/worker-toto2
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -60,7 +60,7 @@ services:
   timesfm25:
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: timesfm25 } }
-    image: model-as-a-tool/worker-timesfm25
+    image: agentic-toolbox/worker-timesfm25
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -68,7 +68,7 @@ services:
   timestral:
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: timestral } }
-    image: model-as-a-tool/worker-timestral
+    image: agentic-toolbox/worker-timestral
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -76,7 +76,7 @@ services:
   tabpfn:   # TabPFN v2 (tabpfn 2.0.9): tables (soft sensor, optimisation, classification), plan forecasts
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: tabpfn } }
-    image: model-as-a-tool/worker-tabpfn
+    image: agentic-toolbox/worker-tabpfn
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -84,7 +84,7 @@ services:
   moment:   # MOMENT-1: reconstruction (gaps, anomalies) and embeddings
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: moment, PYTHON_VERSION: "3.11" } }
-    image: model-as-a-tool/worker-moment
+    image: agentic-toolbox/worker-moment
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}
@@ -92,7 +92,7 @@ services:
   tspulse:  # IBM TSPulse: reconstruction (gaps, anomalies) and embeddings
     profiles: [models]
     build: { context: ., dockerfile: docker/worker.Dockerfile, args: { WORKER_MODEL: tspulse } }
-    image: model-as-a-tool/worker-tspulse
+    image: agentic-toolbox/worker-tspulse
     volumes: [hf-cache:/cache]
     environment:
       MAT_DEVICE: ${MAT_DEVICE:-cpu}

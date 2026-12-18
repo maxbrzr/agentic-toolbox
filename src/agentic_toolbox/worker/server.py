@@ -17,7 +17,7 @@ talks to workers through ``backends/remote.py``; nothing else depends on the mod
                      "X_test": [[...]], "quantiles": [0.1, 0.5, 0.9]}
                     -> {"quantiles": {"0.5": [...]}} or {"classes": [...], "probabilities": [[...]]}  (tabpfn)
 
-    WORKER_MODEL=chronos2 python -m model_as_a_tool.worker.server --port 8100
+    WORKER_MODEL=chronos2 python -m agentic_toolbox.worker.server --port 8100
 """
 
 from __future__ import annotations

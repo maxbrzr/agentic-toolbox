@@ -34,7 +34,7 @@ from inspect_ai.model import (
 from inspect_ai.solver import Generate, Solver, TaskState, solver
 from inspect_ai.tool import ToolCall
 
-PI_IMAGE = os.environ.get("MAT_PI_IMAGE", "model-as-a-tool/pi:latest")
+PI_IMAGE = os.environ.get("MAT_PI_IMAGE", "agentic-toolbox/pi:latest")
 ENV_NAMES = ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL")
 
 

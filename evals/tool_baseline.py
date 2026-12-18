@@ -25,9 +25,9 @@ os.environ.setdefault("MAT_RESULTS_DIR", tempfile.mkdtemp(prefix="mat-baseline-"
 
 from benchmark_tasks import BUILD as DEFAULT_BUILD  # noqa: E402
 from benchmark_tasks import judge  # noqa: E402
-from model_as_a_tool.core import anomaly, compare_windows, data, rul, signature, similarity  # noqa: E402
-from model_as_a_tool.core.forecast import forecast as run_forecast  # noqa: E402
-from model_as_a_tool.core.results import load_result  # noqa: E402
+from agentic_toolbox.core import anomaly, compare_windows, data, rul, signature, similarity  # noqa: E402
+from agentic_toolbox.core.forecast import forecast as run_forecast  # noqa: E402
+from agentic_toolbox.core.results import load_result  # noqa: E402
 
 # Held-out cases: MAT_BENCH_BUILD=benchmarks/build_fresh
 BUILD = Path(os.environ.get("MAT_BENCH_BUILD", DEFAULT_BUILD)).resolve()
